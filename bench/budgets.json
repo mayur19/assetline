@@ -1,0 +1,21 @@
+{
+  "machine": "4 cores, 16 GB RAM, local SSD, no GPU; PostgreSQL 16 on the same machine",
+  "scale": 1,
+  "note": "A budget only counts as met when measured at scale 1 (2,000,000 assets, 20,000 technicians, 50,000,000 meter readings, 10,000,000 work orders) with a correct result. Runs at smaller scale are reported as NOT ELIGIBLE.",
+  "budgets": [
+    { "id": "P01", "title": "Full one-year plan for 2M assets and 20k technicians, 4 worker threads", "metric": "wall seconds", "limit": 600, "direction": "max" },
+    { "id": "P02", "title": "Peak resident memory during P01", "metric": "GiB", "limit": 12, "direction": "max" },
+    { "id": "P03", "title": "Share of criticality-weighted demand placed by the P01 plan", "metric": "fraction", "limit": 0.985, "direction": "min" },
+    { "id": "P04", "title": "Validator violations in the P01 plan", "metric": "count", "limit": 0, "direction": "max" },
+    { "id": "P05", "title": "Replan after one technician is absent for a week", "metric": "wall seconds", "limit": 2, "direction": "max" },
+    { "id": "P06", "title": "Replan after 1,000 breakdowns arrive in one region", "metric": "wall seconds", "limit": 15, "direction": "max" },
+    { "id": "D01", "title": "Demand expansion: time strategies, meter forecasts from 50M readings, open corrective work", "metric": "wall seconds", "limit": 45, "direction": "max" },
+    { "id": "V01", "title": "Validate the full P01 plan", "metric": "wall seconds", "limit": 60, "direction": "max" },
+    { "id": "G01", "title": "Generate the full data set", "metric": "wall seconds", "limit": 25, "direction": "max" },
+    { "id": "L01", "title": "Ledger throughput, 1,000 clients, scenario S13 mix", "metric": "operations per second", "limit": 5000, "direction": "min" },
+    { "id": "L02", "title": "Ledger p99 operation latency in L01", "metric": "milliseconds", "limit": 50, "direction": "max" },
+    { "id": "R01", "title": "Reliability figures for all 2M assets plus Weibull fits for every class from 10M orders", "metric": "wall seconds", "limit": 30, "direction": "max" },
+    { "id": "U01", "title": "Technician Gantt: scroll through 20,000 rows, 95th percentile frame time", "metric": "milliseconds", "limit": 16.7, "direction": "max" },
+    { "id": "U02", "title": "Plan API: one technician-week slice, 95th percentile", "metric": "milliseconds", "limit": 100, "direction": "max" }
+  ]
+}

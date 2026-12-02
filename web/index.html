@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assetline</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>Assetline</strong>
+    <nav>
+      <button data-view="plan" class="active">Plan</button>
+      <button data-view="stock">Stock</button>
+    </nav>
+    <span id="summary"></span>
+  </header>
+  <main>
+    <section id="plan">
+      <div class="toolbar">
+        <button id="prev">&larr; week</button>
+        <span id="week"></span>
+        <button id="next">week &rarr;</button>
+      </div>
+      <div id="gantt-wrap"><canvas id="gantt"></canvas></div>
+      <p id="plan-note" class="note"></p>
+    </section>
+    <section id="stock" hidden>
+      <label>Depot <input id="loc" type="number" min="0" placeholder="all"></label>
+      <table id="stock-table"><thead><tr><th>Part</th><th>Depot</th><th>On hand</th></tr></thead><tbody></tbody></table>
+      <p id="stock-note" class="note"></p>
+    </section>
+  </main>
+  <script type="module" src="/dist/main.js"></script>
+</body>
+</html>
