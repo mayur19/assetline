@@ -1,0 +1,49 @@
+{
+  "id": "R06",
+  "title": "nested and touching downtime",
+  "window": {
+    "start": 0,
+    "end": 10000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 1000,
+      "downEnd": 2000
+    },
+    {
+      "id": 2,
+      "failure": false,
+      "downStart": 1200,
+      "downEnd": 1500
+    },
+    {
+      "id": 3,
+      "failure": false,
+      "downStart": 2000,
+      "downEnd": 2300
+    },
+    {
+      "id": 4,
+      "failure": true,
+      "downStart": 6000,
+      "downEnd": 6060
+    }
+  ],
+  "expect": {
+    "failures": 2,
+    "downtimeMinutes": 1360,
+    "mttrHours": 8.833333333333334,
+    "mtbfHours": 72.0,
+    "failureRatePer1000h": 13.88888888888889,
+    "inherentAvailability": 0.8907216494845361,
+    "operationalAvailability": 0.864
+  },
+  "working": [
+    "[1000,2000) contains [1200,1500); [2000,2300) touches it and merges: [1000,2300) = 1300 min",
+    "plus [6000,6060) = 60: downtime 1360, uptime 8640, n = 2, MTBF = 4320 min = 72 h",
+    "MTTR = (1000 + 60) / 2 = 530 min = 8.8333 h"
+  ]
+}

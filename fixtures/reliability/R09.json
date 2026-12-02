@@ -1,0 +1,61 @@
+{
+  "id": "R09",
+  "title": "installed before the window: the first interval is unknown and dropped",
+  "window": {
+    "start": 0,
+    "end": 288000
+  },
+  "installedAt": -576000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 72000,
+      "downEnd": 73440
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 172800,
+      "downEnd": 174240
+    },
+    {
+      "id": 3,
+      "failure": true,
+      "downStart": 230400,
+      "downEnd": 231120
+    }
+  ],
+  "expect": {
+    "failures": 3,
+    "downtimeMinutes": 3600,
+    "mttrHours": 20.0,
+    "mtbfHours": 1580.0,
+    "failureRatePer1000h": 0.6329113924050632,
+    "inherentAvailability": 0.9875,
+    "operationalAvailability": 0.9875,
+    "intervals": [
+      {
+        "days": 69.0,
+        "complete": true
+      },
+      {
+        "days": 39.0,
+        "complete": true
+      },
+      {
+        "days": 39.5,
+        "complete": false
+      }
+    ],
+    "weibull": {
+      "beta": 4.665735766885128,
+      "etaDays": 61.21293784471116
+    },
+    "b10Days": 37.78985905595326
+  },
+  "working": [
+    "the time from the last renewal before the window to day 50 is not known, so it is left out",
+    "intervals: day 51 to day 120 = 69 days; day 121 to day 160 = 39 days; day 160.5 to 200 = 39.5 days censored"
+  ]
+}

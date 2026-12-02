@@ -1,0 +1,63 @@
+{
+  "id": "R08",
+  "title": "renewal intervals when the asset was installed inside the window",
+  "window": {
+    "start": 0,
+    "end": 144000
+  },
+  "installedAt": 14400,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 43200,
+      "downEnd": 43920
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 101520,
+      "downEnd": 102240
+    },
+    {
+      "id": 3,
+      "failure": false,
+      "downStart": 115200,
+      "downEnd": 115260
+    }
+  ],
+  "expect": {
+    "failures": 2,
+    "downtimeMinutes": 1500,
+    "mttrHours": 12.0,
+    "mtbfHours": 1187.5,
+    "failureRatePer1000h": 0.8421052631578948,
+    "inherentAvailability": 0.9899958315964985,
+    "operationalAvailability": 0.9895833333333334,
+    "intervals": [
+      {
+        "days": 20.0,
+        "complete": true
+      },
+      {
+        "days": 40.0,
+        "complete": true
+      },
+      {
+        "days": 29.0,
+        "complete": false
+      }
+    ],
+    "weibull": {
+      "beta": 4.022384292048683,
+      "etaDays": 36.18135026777638
+    },
+    "b10Days": 20.678256821909407
+  },
+  "working": [
+    "installed at day 10: first interval runs to the failure at day 30 = 20 days, complete",
+    "renewal at the end of repair 1 (day 30.5); next failure at day 70.5: 40 days, complete",
+    "renewal at day 71; window ends at day 100: 29 days, censored. The PM does not renew.",
+    "Weibull fit: solve the profile equation for beta by bisection, then eta = (sum t^beta / r)^(1/beta)"
+  ]
+}

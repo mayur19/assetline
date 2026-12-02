@@ -1,0 +1,22 @@
+{
+  "id": "W05",
+  "title": "no complete intervals: fit is null",
+  "intervals": [
+    {
+      "days": 100,
+      "complete": false
+    },
+    {
+      "days": 200,
+      "complete": false
+    }
+  ],
+  "expect": {
+    "weibull": null,
+    "b10Days": null
+  },
+  "working": [
+    "r = number of complete intervals; solve sum(t^b ln t)/sum(t^b) - 1/b - mean(ln t over complete) = 0 for b",
+    "eta = (sum over all intervals of t^b / r)^(1/b); B10 = eta x (-ln 0.9)^(1/b)"
+  ]
+}

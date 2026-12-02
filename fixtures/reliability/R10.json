@@ -1,0 +1,61 @@
+{
+  "id": "R10",
+  "title": "last repair runs past the window end: nothing is censored",
+  "window": {
+    "start": 0,
+    "end": 144000
+  },
+  "installedAt": 0,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 28800,
+      "downEnd": 30240
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 86400,
+      "downEnd": 89280
+    },
+    {
+      "id": 3,
+      "failure": true,
+      "downStart": 142560,
+      "downEnd": 145440
+    }
+  ],
+  "expect": {
+    "failures": 3,
+    "downtimeMinutes": 5760,
+    "mttrHours": 36.0,
+    "mtbfHours": 768.0,
+    "failureRatePer1000h": 1.3020833333333335,
+    "inherentAvailability": 0.9552238805970149,
+    "operationalAvailability": 0.96,
+    "intervals": [
+      {
+        "days": 20.0,
+        "complete": true
+      },
+      {
+        "days": 39.0,
+        "complete": true
+      },
+      {
+        "days": 37.0,
+        "complete": true
+      }
+    ],
+    "weibull": {
+      "beta": 4.907383720200949,
+      "etaDays": 35.184446675490804
+    },
+    "b10Days": 22.243203428910086
+  },
+  "working": [
+    "installed at minute 0 which is the window start, so the first interval counts: 20 days",
+    "then 21 -> 60 = 39 days, 62 -> 99 = 37 days; repair 3 ends after the window, so there is no censored tail"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "W04",
+  "title": "heavily censored",
+  "intervals": [
+    {
+      "days": 800,
+      "complete": true
+    },
+    {
+      "days": 1300,
+      "complete": true
+    },
+    {
+      "days": 1500,
+      "complete": false
+    },
+    {
+      "days": 1500,
+      "complete": false
+    },
+    {
+      "days": 1500,
+      "complete": false
+    },
+    {
+      "days": 1500,
+      "complete": false
+    },
+    {
+      "days": 1500,
+      "complete": false
+    },
+    {
+      "days": 1500,
+      "complete": false
+    }
+  ],
+  "expect": {
+    "weibull": {
+      "beta": 2.8079858119687815,
+      "etaDays": 2324.2262929954586
+    },
+    "b10Days": 1042.8634961353162
+  },
+  "working": [
+    "r = number of complete intervals; solve sum(t^b ln t)/sum(t^b) - 1/b - mean(ln t over complete) = 0 for b",
+    "eta = (sum over all intervals of t^b / r)^(1/b); B10 = eta x (-ln 0.9)^(1/b)"
+  ]
+}

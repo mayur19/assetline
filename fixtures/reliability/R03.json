@@ -1,0 +1,37 @@
+{
+  "id": "R03",
+  "title": "an outage that began before the window is clipped",
+  "window": {
+    "start": 1000,
+    "end": 11000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 400,
+      "downEnd": 1600
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 7000,
+      "downEnd": 7300
+    }
+  ],
+  "expect": {
+    "failures": 1,
+    "downtimeMinutes": 900,
+    "mttrHours": 5.0,
+    "mtbfHours": 151.66666666666666,
+    "failureRatePer1000h": 6.593406593406593,
+    "inherentAvailability": 0.9680851063829787,
+    "operationalAvailability": 0.91
+  },
+  "working": [
+    "order 1 starts before the window: its downtime counts only from 1000 to 1600 = 600 min, and it is not a failure in this window",
+    "order 2: 300 min. downtime 900, uptime 9100, one failure",
+    "MTBF = 9100 min = 151.6667 h; MTTR = 300 min = 5 h"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W02",
+  "title": "complete sample with one censored unit",
+  "intervals": [
+    {
+      "days": 120,
+      "complete": true
+    },
+    {
+      "days": 190,
+      "complete": true
+    },
+    {
+      "days": 240,
+      "complete": true
+    },
+    {
+      "days": 300,
+      "complete": true
+    },
+    {
+      "days": 400,
+      "complete": false
+    }
+  ],
+  "expect": {
+    "weibull": {
+      "beta": 2.2914048239838536,
+      "etaDays": 300.2151085804662
+    },
+    "b10Days": 112.43874268563766
+  },
+  "working": [
+    "r = number of complete intervals; solve sum(t^b ln t)/sum(t^b) - 1/b - mean(ln t over complete) = 0 for b",
+    "eta = (sum over all intervals of t^b / r)^(1/b); B10 = eta x (-ln 0.9)^(1/b)"
+  ]
+}

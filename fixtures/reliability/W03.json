@@ -1,0 +1,49 @@
+{
+  "id": "W03",
+  "title": "exponential-looking data gives beta near 1",
+  "intervals": [
+    {
+      "days": 5,
+      "complete": true
+    },
+    {
+      "days": 12,
+      "complete": true
+    },
+    {
+      "days": 20,
+      "complete": true
+    },
+    {
+      "days": 33,
+      "complete": true
+    },
+    {
+      "days": 47,
+      "complete": true
+    },
+    {
+      "days": 70,
+      "complete": true
+    },
+    {
+      "days": 101,
+      "complete": true
+    },
+    {
+      "days": 160,
+      "complete": true
+    }
+  ],
+  "expect": {
+    "weibull": {
+      "beta": 1.1058799222130462,
+      "etaDays": 58.180632265346716
+    },
+    "b10Days": 7.603749051523419
+  },
+  "working": [
+    "r = number of complete intervals; solve sum(t^b ln t)/sum(t^b) - 1/b - mean(ln t over complete) = 0 for b",
+    "eta = (sum over all intervals of t^b / r)^(1/b); B10 = eta x (-ln 0.9)^(1/b)"
+  ]
+}

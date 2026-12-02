@@ -1,0 +1,36 @@
+{
+  "id": "R05",
+  "title": "no failures at all",
+  "window": {
+    "start": 0,
+    "end": 30000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": false,
+      "downStart": 1000,
+      "downEnd": 1240
+    },
+    {
+      "id": 2,
+      "failure": false,
+      "downStart": 20000,
+      "downEnd": 20240
+    }
+  ],
+  "expect": {
+    "failures": 0,
+    "downtimeMinutes": 480,
+    "mttrHours": null,
+    "mtbfHours": null,
+    "failureRatePer1000h": 0.0,
+    "inherentAvailability": null,
+    "operationalAvailability": 0.984
+  },
+  "working": [
+    "n = 0, so MTBF, MTTR and Ai are null; downtime 480, uptime 29520, Ao = 0.984",
+    "rate = 0 / 29520 x 60000 = 0"
+  ]
+}

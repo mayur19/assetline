@@ -1,0 +1,37 @@
+{
+  "id": "W01",
+  "title": "complete sample of five",
+  "intervals": [
+    {
+      "days": 16,
+      "complete": true
+    },
+    {
+      "days": 34,
+      "complete": true
+    },
+    {
+      "days": 53,
+      "complete": true
+    },
+    {
+      "days": 75,
+      "complete": true
+    },
+    {
+      "days": 93,
+      "complete": true
+    }
+  ],
+  "expect": {
+    "weibull": {
+      "beta": 2.084247063363275,
+      "etaDays": 61.29132047562125
+    },
+    "b10Days": 20.820445739518682
+  },
+  "working": [
+    "r = number of complete intervals; solve sum(t^b ln t)/sum(t^b) - 1/b - mean(ln t over complete) = 0 for b",
+    "eta = (sum over all intervals of t^b / r)^(1/b); B10 = eta x (-ln 0.9)^(1/b)"
+  ]
+}

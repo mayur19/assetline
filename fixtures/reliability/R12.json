@@ -1,0 +1,30 @@
+{
+  "id": "R12",
+  "title": "power-law process with only one failure is undefined",
+  "window": {
+    "start": 0,
+    "end": 720000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 360000,
+      "downEnd": 360060
+    }
+  ],
+  "expect": {
+    "failures": 1,
+    "downtimeMinutes": 60,
+    "mttrHours": 1.0,
+    "mtbfHours": 11999.0,
+    "failureRatePer1000h": 0.0833402783565297,
+    "inherentAvailability": 0.9999166666666667,
+    "operationalAvailability": 0.9999166666666667,
+    "powerLaw": null
+  },
+  "working": [
+    "a single failure gives no shape information, so the fit is null"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "R07",
+  "title": "three repairs, MTTR is a plain mean",
+  "window": {
+    "start": 0,
+    "end": 100000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 10000,
+      "downEnd": 10090
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 40000,
+      "downEnd": 40150
+    },
+    {
+      "id": 3,
+      "failure": true,
+      "downStart": 70000,
+      "downEnd": 70300
+    }
+  ],
+  "expect": {
+    "failures": 3,
+    "downtimeMinutes": 540,
+    "mttrHours": 3.0,
+    "mtbfHours": 552.5555555555555,
+    "failureRatePer1000h": 1.80977277297406,
+    "inherentAvailability": 0.9946,
+    "operationalAvailability": 0.9946
+  },
+  "working": [
+    "repairs 90, 150, 300 min: MTTR = 540 / 3 = 180 min = 3 h",
+    "downtime 540, uptime 99460, MTBF = 99460 / 3 = 33153.33 min = 552.5556 h"
+  ]
+}

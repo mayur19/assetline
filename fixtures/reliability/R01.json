@@ -1,0 +1,32 @@
+{
+  "id": "R01",
+  "title": "one failure, nothing else",
+  "window": {
+    "start": 0,
+    "end": 10000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 2000,
+      "downEnd": 2120
+    }
+  ],
+  "expect": {
+    "failures": 1,
+    "downtimeMinutes": 120,
+    "mttrHours": 2.0,
+    "mtbfHours": 164.66666666666666,
+    "failureRatePer1000h": 6.0728744939271255,
+    "inherentAvailability": 0.988,
+    "operationalAvailability": 0.988
+  },
+  "working": [
+    "downtime = 2120 - 2000 = 120 min; uptime = 10000 - 120 = 9880 min",
+    "MTBF = 9880 / 1 = 9880 min = 164.6667 h; MTTR = 120 min = 2 h",
+    "Ai = 164.6667 / (164.6667 + 2) = 0.988; Ao = 9880 / 10000 = 0.988",
+    "rate = 1 / 9880 min x 60000 = 6.0729 per 1,000 h"
+  ]
+}

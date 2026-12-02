@@ -1,0 +1,37 @@
+{
+  "id": "R04",
+  "title": "a repair still open at the window end",
+  "window": {
+    "start": 0,
+    "end": 10000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": true,
+      "downStart": 3000,
+      "downEnd": 3200
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 9800,
+      "downEnd": 10400
+    }
+  ],
+  "expect": {
+    "failures": 2,
+    "downtimeMinutes": 400,
+    "mttrHours": 3.3333333333333335,
+    "mtbfHours": 80.0,
+    "failureRatePer1000h": 12.5,
+    "inherentAvailability": 0.9600000000000001,
+    "operationalAvailability": 0.96
+  },
+  "working": [
+    "both orders are failures (both start inside the window), n = 2",
+    "downtime = 200 + (10000 - 9800) = 400 min, uptime 9600, MTBF = 4800 min = 80 h",
+    "MTTR uses only the finished repair: 200 min = 3.3333 h"
+  ]
+}

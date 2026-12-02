@@ -1,0 +1,43 @@
+{
+  "id": "R02",
+  "title": "PM downtime overlapping a repair is counted once",
+  "window": {
+    "start": 0,
+    "end": 20000
+  },
+  "installedAt": -50000,
+  "orders": [
+    {
+      "id": 1,
+      "failure": false,
+      "downStart": 5000,
+      "downEnd": 5300
+    },
+    {
+      "id": 2,
+      "failure": true,
+      "downStart": 5200,
+      "downEnd": 5600
+    },
+    {
+      "id": 3,
+      "failure": false,
+      "downStart": 12000,
+      "downEnd": 12090
+    }
+  ],
+  "expect": {
+    "failures": 1,
+    "downtimeMinutes": 690,
+    "mttrHours": 6.666666666666667,
+    "mtbfHours": 321.8333333333333,
+    "failureRatePer1000h": 3.1071983428275503,
+    "inherentAvailability": 0.9797057331303906,
+    "operationalAvailability": 0.9655
+  },
+  "working": [
+    "union of [5000,5300) and [5200,5600) is [5000,5600) = 600 min, plus PM [12000,12090) = 90 min",
+    "downtime 690, uptime 19310; one failure so MTBF = 19310 min = 321.8333 h",
+    "MTTR uses the repair alone: 5600 - 5200 = 400 min = 6.6667 h"
+  ]
+}
